@@ -13,13 +13,12 @@ import {
 } from '@/components/ui/sidebar';
 import { Logo } from '@/components/logo';
 import { Separator } from '@/components/ui/separator';
-import { Button } from '@/components/ui/button';
-import { LayoutDashboard, Server, Database, LifeBuoy, Settings } from 'lucide-react';
+import { LayoutDashboard, Server, HardDrive, LifeBuoy, Settings } from 'lucide-react';
 
 const menuItems = [
   { href: '/dashboard', label: 'داشبورد', icon: LayoutDashboard },
   { href: '/servers', label: 'سرورها', icon: Server },
-  { href: '/resources', label: 'منابع', icon: Database },
+  { href: '/resources', label: 'منابع', icon: HardDrive },
 ];
 
 export function AppSidebar() {

@@ -32,10 +32,10 @@ type ServersTableProps = {
   limit: number;
 };
 
-const statusMap: Record<ServerStatus, { label: string; color: 'success' | 'destructive' | 'warning' }> = {
-  active: { label: 'فعال', color: 'success' },
-  inactive: { label: 'غیرفعال', color: 'destructive' },
-  restarting: { label: 'در حال راه‌اندازی', color: 'warning' },
+const statusMap: Record<ServerStatus, { label: string; className: string }> = {
+  active: { label: 'فعال', className: 'bg-green-500/20 text-green-500 border-green-500/20' },
+  inactive: { label: 'غیرفعال', className: 'bg-red-500/20 text-red-500 border-red-500/20' },
+  restarting: { label: 'در حال راه‌اندازی', className: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/20' },
 };
 
 export function ServersTable({ servers, total, page, limit }: ServersTableProps) {
@@ -105,22 +105,20 @@ export function ServersTable({ servers, total, page, limit }: ServersTableProps)
           <TableBody>
             {servers.length > 0 ? (
               servers.map((server) => (
-                <TableRow key={server.id}>
+                <TableRow key={server.id} onClick={() => setSelectedServer(server)} className="cursor-pointer">
                   <TableCell className="font-medium">{server.name}</TableCell>
                   <TableCell>{server.ip}</TableCell>
                   <TableCell>
-                    <Badge variant={
-                      server.status === 'active' ? 'default' : server.status === 'inactive' ? 'destructive' : 'secondary'
-                    } className={server.status === 'active' ? 'bg-green-500' : ''}>
+                    <Badge variant="outline" className={statusMap[server.status].className}>
                       {statusMap[server.status].label}
                     </Badge>
                   </TableCell>
                   <TableCell>{server.cpuUsage}%</TableCell>
                   <TableCell>{server.memoryUsage}%</TableCell>
                   <TableCell className="text-left">
-                    <DropdownMenu>
+                    <DropdownMenu onOpenChange={(open) => { if (!open) setSelectedServer(null); }}>
                       <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0" disabled={isPending}>
+                        <Button variant="ghost" className="h-8 w-8 p-0" disabled={isPending} onClick={(e) => e.stopPropagation()}>
                            {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <MoreHorizontal className="h-4 w-4" />}
                         </Button>
                       </DropdownMenuTrigger>

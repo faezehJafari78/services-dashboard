@@ -11,9 +11,9 @@ import { updateResourceAllocation } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
 
 const statusMap = {
-  ok: { label: 'عادی', variant: 'default' as const, className: 'bg-green-500' },
-  warning: { label: 'هشدار', variant: 'secondary' as const, className: 'bg-yellow-500' },
-  error: { label: 'بحرانی', variant: 'destructive' as const },
+  ok: { label: 'عادی', className: 'bg-green-500/20 text-green-500 border-green-500/20' },
+  warning: { label: 'هشدار', className: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/20' },
+  error: { label: 'بحرانی', className: 'bg-red-500/20 text-red-500 border-red-500/20' },
 };
 
 export function ResourceCards({ resources }: { resources: Resource[] }) {
@@ -43,7 +43,7 @@ export function ResourceCards({ resources }: { resources: Resource[] }) {
           <Card key={resource.id}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-lg font-medium font-headline">{resource.name}</CardTitle>
-              <Badge variant={statusMap[resource.status].variant} className={statusMap[resource.status].className}>
+              <Badge variant="outline" className={statusMap[resource.status].className}>
                 {statusMap[resource.status].label}
               </Badge>
             </CardHeader>
