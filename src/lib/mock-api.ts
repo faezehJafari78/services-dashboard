@@ -33,7 +33,7 @@ const serverLogs: Record<string, ServerLog[]> = {
 };
 
 
-const simulateApi = <T>(data: T, errorRate = 0.1): Promise<T> => {
+const simulateApi = <T>(data: T, errorRate = 0.0): Promise<T> => {
     return new Promise((resolve, reject) => {
         const delay = Math.random() * (MOCK_DELAY_MAX - MOCK_DELAY_MIN) + MOCK_DELAY_MIN;
         setTimeout(() => {
