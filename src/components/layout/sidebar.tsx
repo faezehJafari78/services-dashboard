@@ -29,7 +29,7 @@ export function AppSidebar() {
     <Sidebar side="right">
       <SidebarHeader>
         <div className="flex items-center gap-2">
-          <Logo className="size-10" />
+          <Logo className="size-8" />
           <h2 className="font-headline text-lg font-semibold text-sidebar-primary">پنل مدیریت ابر</h2>
         </div>
       </SidebarHeader>
