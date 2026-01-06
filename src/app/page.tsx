@@ -12,7 +12,7 @@ export default function Home() {
   useEffect(() => {
     if (!isLoading) {
       if (isAuthenticated) {
-        router.replace('/');
+        router.replace('/dashboard');
       } else {
         router.replace('/login');
       }

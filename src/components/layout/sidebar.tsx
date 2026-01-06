@@ -17,7 +17,7 @@ import { Button } from '@/components/ui/button';
 import { LayoutDashboard, Server, Database, LifeBuoy, Settings } from 'lucide-react';
 
 const menuItems = [
-  { href: '/', label: 'داشبورد', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'داشبورد', icon: LayoutDashboard },
   { href: '/servers', label: 'سرورها', icon: Server },
   { href: '/resources', label: 'منابع', icon: Database },
 ];
