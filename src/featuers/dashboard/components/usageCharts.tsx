@@ -3,17 +3,9 @@
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, AreaChart, Area } from 'recharts';
+import {ChartDataPoint, UsageData} from "@/featuers/dashboard/types/IUsagesCharts";
 
-type UsageData = {
-  cpu: number;
-  memory: number;
-  storage: number;
-};
 
-type ChartDataPoint = {
-  name: string;
-  usage: number;
-};
 
 export function UsageCharts({ initialData }: { initialData: UsageData }) {
   const [usage, setUsage] = useState(initialData);

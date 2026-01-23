@@ -46,7 +46,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const userData = { name: username };
     localStorage.setItem('user', JSON.stringify(userData));
     setAuth({ isAuthenticated: true, user: userData, isLoading: false });
-    router.push('/dashboard');
+    router.push('/');
   }, [router]);
 
   const logout = useCallback(() => {

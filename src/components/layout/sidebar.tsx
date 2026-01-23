@@ -14,11 +14,12 @@ import {
 import { Logo } from '@/components/logo';
 import { Separator } from '@/components/ui/separator';
 import { LayoutDashboard, Server, HardDrive, LifeBuoy, Settings } from 'lucide-react';
+import {CLIENT_ROUTS} from "@/constants/clientRouts";
 
 const menuItems = [
-  { href: '/dashboard', label: 'داشبورد', icon: LayoutDashboard },
-  { href: '/servers', label: 'سرورها', icon: Server },
-  { href: '/resources', label: 'منابع', icon: HardDrive },
+  { href: CLIENT_ROUTS.DASHBOARD, label: 'داشبورد', icon: LayoutDashboard },
+  { href: CLIENT_ROUTS.SERVERS, label: 'سرورها', icon: Server },
+  { href: CLIENT_ROUTS.RESOURCES, label: 'منابع', icon: HardDrive },
 ];
 
 export function AppSidebar() {
@@ -49,23 +50,6 @@ export function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter>
-        <Separator className="my-2 bg-sidebar-border" />
-         <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip={{ children: 'پشتیبانی', side: 'left' }}>
-                <LifeBuoy />
-                <span>پشتیبانی</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-             <SidebarMenuItem>
-              <SidebarMenuButton tooltip={{ children: 'تنظیمات', side: 'left' }}>
-                <Settings />
-                <span>تنظیمات</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
     </Sidebar>
   );
 }

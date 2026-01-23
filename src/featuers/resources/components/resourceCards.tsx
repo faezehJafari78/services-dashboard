@@ -9,12 +9,7 @@ import { Button } from '@/components/ui/button';
 import { PlusCircle, MinusCircle, Loader2 } from 'lucide-react';
 import { updateResourceAllocation } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
-
-const statusMap = {
-  ok: { label: 'عادی', className: 'bg-green-500/20 text-green-500 border-green-500/20' },
-  warning: { label: 'هشدار', className: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/20' },
-  error: { label: 'بحرانی', className: 'bg-red-500/20 text-red-500 border-red-500/20' },
-};
+import {statusMap} from "@/featuers/resources/constants/resourceStatusMap";
 
 export function ResourceCards({ resources }: { resources: Resource[] }) {
   const [isPending, startTransition] = useTransition();

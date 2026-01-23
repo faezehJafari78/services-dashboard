@@ -1,5 +1,5 @@
 import { getServers } from '@/lib/mock-api';
-import { ServersTable } from '@/components/servers/servers-table';
+import { ServersTable } from '@/featuers/servers/components/serversTable';
 
 export default async function ServersPage({
   searchParams,

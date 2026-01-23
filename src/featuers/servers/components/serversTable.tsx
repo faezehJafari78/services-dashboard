@@ -23,20 +23,9 @@ import {
 import { MoreHorizontal, Play, Square, RefreshCw, Search, Loader2 } from 'lucide-react';
 import { updateServerStatus } from '@/lib/actions';
 import { useToast } from '@/hooks/use-toast';
-import { ServerDetailsModal } from './server-details-modal';
-
-type ServersTableProps = {
-  servers: Server[];
-  total: number;
-  page: number;
-  limit: number;
-};
-
-const statusMap: Record<ServerStatus, { label: string; className: string }> = {
-  active: { label: 'فعال', className: 'bg-green-500/20 text-green-500 border-green-500/20' },
-  inactive: { label: 'غیرفعال', className: 'bg-red-500/20 text-red-500 border-red-500/20' },
-  restarting: { label: 'در حال راه‌اندازی', className: 'bg-yellow-500/20 text-yellow-500 border-yellow-500/20' },
-};
+import { ServerDetailsModal } from '@/featuers/servers/components/server-details-modal';
+import {statusMap} from "@/featuers/servers/constants/serverStatusMap";
+import {ServersTableProps} from "@/featuers/servers/types/IServerTable";
 
 export function ServersTable({ servers, total, page, limit }: ServersTableProps) {
   const router = useRouter();

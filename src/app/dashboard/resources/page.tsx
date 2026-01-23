@@ -1,5 +1,5 @@
 import { getResources } from "@/lib/mock-api";
-import { ResourceCards } from "@/components/resources/resource-cards";
+import { ResourceCards } from "@/featuers/resources/components/resourceCards";
 
 export default async function ResourcesPage() {
   const resources = await getResources();

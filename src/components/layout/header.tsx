@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { LogOut, User, Settings, Languages } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { ThemeSwitcher } from '@/components/theme-switcher';
-import { TranslatorDialog } from '@/components/translator/translator-dialog';
+// import { TranslatorDialog } from '@/components/translator/translator-dialog';
 import { useState } from 'react';
 
 export function AppHeader() {
@@ -29,10 +29,6 @@ export function AppHeader() {
         <SidebarTrigger className="md:hidden" />
         <div className="flex-1" />
         <ThemeSwitcher />
-        <Button variant="ghost" size="icon" onClick={() => setIsTranslatorOpen(true)}>
-            <Languages className="h-[1.2rem] w-[1.2rem]" />
-            <span className="sr-only">مترجم متن</span>
-        </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="relative h-9 w-9 rounded-full">
@@ -52,15 +48,6 @@ export function AppHeader() {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <User className="ms-2 h-4 w-4" />
-              <span>پروفایل</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-              <Settings className="ms-2 h-4 w-4" />
-              <span>تنظیمات</span>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
             <DropdownMenuItem onClick={logout}>
               <LogOut className="ms-2 h-4 w-4" />
               <span>خروج</span>
@@ -68,7 +55,7 @@ export function AppHeader() {
           </DropdownMenuContent>
         </DropdownMenu>
       </header>
-      <TranslatorDialog open={isTranslatorOpen} onOpenChange={setIsTranslatorOpen} />
+      {/*<TranslatorDialog open={isTranslatorOpen} onOpenChange={setIsTranslatorOpen} />*/}
     </>
   );
 }
