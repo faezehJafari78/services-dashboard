@@ -1,0 +1,8 @@
+node_modules
+.next
+.husky
+coverage
+*.log
+.next
+dist
+build

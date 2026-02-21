@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import {
   Sidebar,
   SidebarHeader,
@@ -9,17 +9,15 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarFooter,
-} from '@/components/ui/sidebar';
-import { Logo } from '@/components/logo';
-import { Separator } from '@/components/ui/separator';
-import { LayoutDashboard, Server, HardDrive, LifeBuoy, Settings } from 'lucide-react';
-import {CLIENT_ROUTS} from "@/constants/clientRouts";
+} from "@/components/ui/sidebar";
+import { Logo } from "@/components/logo";
+import { LayoutDashboard, Server, HardDrive } from "lucide-react";
+import { CLIENT_ROUTS } from "@/constants/clientRouts";
 
 const menuItems = [
-  { href: CLIENT_ROUTS.DASHBOARD, label: 'داشبورد', icon: LayoutDashboard },
-  { href: CLIENT_ROUTS.SERVERS, label: 'سرورها', icon: Server },
-  { href: CLIENT_ROUTS.RESOURCES, label: 'منابع', icon: HardDrive },
+  { href: CLIENT_ROUTS.DASHBOARD, label: "داشبورد", icon: LayoutDashboard },
+  { href: CLIENT_ROUTS.SERVERS, label: "سرورها", icon: Server },
+  { href: CLIENT_ROUTS.RESOURCES, label: "منابع", icon: HardDrive },
 ];
 
 export function AppSidebar() {
@@ -30,7 +28,9 @@ export function AppSidebar() {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Logo className="size-8" />
-          <h2 className="font-headline text-lg font-semibold text-sidebar-primary">پنل مدیریت ابر</h2>
+          <h2 className="font-headline text-lg font-semibold text-sidebar-primary">
+            پنل مدیریت ابر
+          </h2>
         </div>
       </SidebarHeader>
       <SidebarContent>
@@ -40,7 +40,7 @@ export function AppSidebar() {
               <Link href={item.href}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
-                  tooltip={{ children: item.label, side: "left" }}
+                  tooltip={{ children: item.label }}
                 >
                   <item.icon />
                   <span>{item.label}</span>
